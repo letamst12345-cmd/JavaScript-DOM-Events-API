@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ReadNest — Ứng dụng quản lý tủ sách cá nhân bằng JavaScript">
+  <title>ReadNest | Tủ sách của tôi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer: tải song song, chạy sau khi HTML đã dựng xong DOM -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <a class="brand" href="#shelf">
+        <span class="brand-icon">❦</span>
+        <span>read<b>nest</b><small>BOOK MANAGER</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#overview">▤ Tổng quan</a>
+        <a href="#shelf">▦ Tủ sách</a>
+        <a href="#book-form-section">＋ Thêm sách</a>
+        <a href="#explore">⌕ Khám phá API</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Dữ liệu lưu ở đâu?</strong>
+        <p>Lần đầu tải từ <code>data/books.json</code>, sau đó lưu trong <code>localStorage</code> của trình duyệt.</p>
+        <button class="btn btn-ghost btn-small" id="reset-data" type="button">↺ Khôi phục dữ liệu gốc</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="overline">TỦ SÁCH CÁ NHÂN</span>
+          <h1>Xin chào, bạn đọc!</h1>
+        </div>
+        <button class="btn btn-ghost" id="theme-btn" type="button">◐ Chế độ tối</button>
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Tìm theo tên sách hoặc tác giả…" autocomplete="off">
+        </label>
+      </header>
+
+      <!-- Thống kê: số liệu do JavaScript tính và điền vào -->
+      <section class="stats" id="overview" aria-label="Thống kê">
+        <div class="stat"><span class="stat-icon s1">▦</span><div><strong id="stat-total">0</strong><p>Tổng số sách</p></div></div>
+        <div class="stat"><span class="stat-icon s2">◔</span><div><strong id="stat-reading">0</strong><p>Đang đọc</p></div></div>
+        <div class="stat"><span class="stat-icon s3">✓</span><div><strong id="stat-done">0</strong><p>Đã đọc xong</p></div></div>
+        <div class="stat"><span class="stat-icon s4">★</span><div><strong id="stat-rating">0</strong><p>Điểm trung bình</p></div></div>
+      </section>
+
+      <!-- Tủ sách -->
+      <section class="panel" id="shelf">
+        <div class="section-head">
+          <div>
+            <span class="overline">TỦ SÁCH</span>
+            <h2>Sách của tôi <span class="count-badge" id="result-count">0 cuốn</span></h2>
+          </div>
+          <a class="btn btn-primary" href="#book-form-section">＋ Thêm sách</a>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="status-filter" role="group" aria-label="Lọc theo trạng thái">
+            <button class="chip active" type="button" data-status="all">Tất cả</button>
+            <button class="chip" type="button" data-status="want">Muốn đọc</button>
+            <button class="chip" type="button" data-status="reading">Đang đọc</button>
+            <button class="chip" type="button" data-status="done">Đã đọc</button>
+          </div>
+          <div class="selects">
+            <select id="category-filter" aria-label="Lọc theo thể loại">
+              <option value="all">Mọi thể loại</option>
+            </select>
+            <select id="sort-select" aria-label="Sắp xếp">
+              <option value="newest">Mới thêm gần đây</option>
+              <option value="title">Tên sách A → Z</option>
+              <option value="rating">Điểm cao → thấp</option>
+              <option value="year">Năm xuất bản mới → cũ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="range-filters">
+          <label>Từ năm <input id="year-from" type="number"></label>
+          <label>Đến năm <input id="year-to" type="number"></label>
+          <label>Số sao tối thiểu <input id="min-rating" type="number" min="0" max="5"></label>
+        </div>
+
+        <!-- Vùng trạng thái: đang tải / lỗi / không có kết quả -->
+        <div class="state" id="state-box" hidden></div>
+        <!-- Khung rỗng: JavaScript render các card sách vào đây -->
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+        <div class="pager" id="pager">
+          <button class="btn btn-ghost" id="prev-page" type="button">Trước</button>
+          <span id="page-info"></span>
+          <button class="btn btn-ghost" id="next-page" type="button">Sau</button>
+        </div>
+      </section>
+
+      <!-- Form thêm / sửa sách -->
+      <section class="panel" id="book-form-section">
+        <div class="section-head">
+          <div>
+            <span class="overline">NHẬP LIỆU</span>
+            <h2 id="form-title">Thêm sách mới</h2>
+            <p>Dữ liệu được JavaScript kiểm tra trước khi thêm vào tủ sách.</p>
+          </div>
+        </div>
+        <form id="book-form" novalidate>
+          <input type="hidden" name="id" id="book-id">
+          <div class="form-grid">
+            <div class="field">
+              <label for="title">Tên sách *</label>
+              <input id="title" name="title" type="text" placeholder="VD: Mắt biếc">
+              <small class="error" data-error-for="title"></small>
+            </div>
+            <div class="field">
+              <label for="author">Tác giả *</label>
+              <input id="author" name="author" type="text" placeholder="VD: Nguyễn Nhật Ánh">
+              <small class="error" data-error-for="author"></small>
+            </div>
+            <div class="field">
+              <label for="category">Thể loại *</label>
+              <select id="category" name="category">
+                <option value="">-- Chọn thể loại --</option>
+                <option>Văn học</option>
+                <option>Kỹ năng</option>
+                <option>Công nghệ</option>
+                <option>Khoa học</option>
+                <option>Kinh tế</option>
+              </select>
+              <small class="error" data-error-for="category"></small>
+            </div>
+            <div class="field">
+              <label for="year">Năm xuất bản</label>
+              <input id="year" name="year" type="number" placeholder="VD: 1990">
+              <small class="error" data-error-for="year"></small>
+            </div>
+            <div class="field">
+              <label for="pages">Số trang *</label>
+              <input id="pages" name="pages" type="number" placeholder="VD: 300">
+              <small class="error" data-error-for="pages"></small>
+            </div>
+            <div class="field">
+              <label for="rating">Đánh giá: <output id="rating-output">0</output> / 5 ★</label>
+              <input id="rating" name="rating" type="range" min="0" max="5" step="1" value="0">
+            </div>
+            <fieldset class="field field-wide">
+              <legend>Trạng thái</legend>
+              <label class="radio"><input type="radio" name="status" value="want" checked> Muốn đọc</label>
+              <label class="radio"><input type="radio" name="status" value="reading"> Đang đọc</label>
+              <label class="radio"><input type="radio" name="status" value="done"> Đã đọc</label>
+            </fieldset>
+            <div class="field field-wide">
+              <label for="description">Ghi chú / Tóm tắt</label>
+              <textarea id="description" name="description" rows="3" maxlength="200" placeholder="Vài dòng cảm nhận…"></textarea>
+              <small class="hint"><span id="desc-count">0</span>/200 ký tự</small>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submit-btn">＋ Thêm vào tủ sách</button>
+            <button class="btn btn-ghost" type="reset" id="cancel-btn">Làm mới form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Khám phá sách qua API công khai -->
+      <section class="panel" id="explore">
+        <div class="section-head">
+          <div>
+            <span class="overline">PUBLIC API</span>
+            <h2>Khám phá sách trên Open Library</h2>
+            <p>Gọi API thật qua Internet bằng <code>fetch</code>, rồi thêm sách vào tủ chỉ với một cú bấm.</p>
+          </div>
+        </div>
+        <form class="explore-form" id="explore-form">
+          <input id="explore-input" type="search" placeholder="Nhập từ khóa tiếng Anh, VD: javascript" required>
+          <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+        </form>
+        <div class="state" id="explore-state" hidden></div>
+        <ul class="explore-list" id="explore-list"></ul>
+      </section>
+
+      <footer class="footer">ReadNest · WDLab04 — JavaScript, DOM, Events &amp; API</footer>
+    </main>
+  </div>
+
+  <!-- Hộp thoại chi tiết sách -->
+  <dialog class="modal" id="book-dialog">
+    <div id="dialog-body"></div>
+    <form method="dialog"><button class="btn btn-ghost" type="submit">Đóng</button></form>
+  </dialog>
+
+  <!-- Thông báo nhỏ -->
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
