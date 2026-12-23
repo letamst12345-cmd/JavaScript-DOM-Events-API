@@ -1,0 +1,164 @@
+[
+ {
+  "name": "Phở bò",
+  "category": "Món chính",
+  "cuisine": "Việt Nam",
+  "time": 180,
+  "difficulty": "Khó",
+  "servings": 4,
+  "ingredients": [
+   "Bánh phở",
+   "Xương bò",
+   "Thịt bò",
+   "Hành",
+   "Quế",
+   "Hồi"
+  ],
+  "id": 1,
+  "favorite": true
+ },
+ {
+  "name": "Cơm tấm sườn",
+  "category": "Món chính",
+  "cuisine": "Việt Nam",
+  "time": 60,
+  "difficulty": "Vừa",
+  "servings": 2,
+  "ingredients": [
+   "Gạo tấm",
+   "Sườn heo",
+   "Nước mắm",
+   "Đường"
+  ],
+  "id": 2,
+  "favorite": false
+ },
+ {
+  "name": "Gỏi cuốn",
+  "category": "Món phụ",
+  "cuisine": "Việt Nam",
+  "time": 30,
+  "difficulty": "Dễ",
+  "servings": 4,
+  "ingredients": [
+   "Bánh tráng",
+   "Tôm",
+   "Thịt heo",
+   "Bún",
+   "Rau sống"
+  ],
+  "id": 3,
+  "favorite": false
+ },
+ {
+  "name": "Canh chua cá",
+  "category": "Món chính",
+  "cuisine": "Việt Nam",
+  "time": 40,
+  "difficulty": "Vừa",
+  "servings": 4,
+  "ingredients": [
+   "Cá lóc",
+   "Me",
+   "Cà chua",
+   "Thơm",
+   "Giá"
+  ],
+  "id": 4,
+  "favorite": false
+ },
+ {
+  "name": "Bánh flan",
+  "category": "Tráng miệng",
+  "cuisine": "Châu Âu",
+  "time": 60,
+  "difficulty": "Vừa",
+  "servings": 6,
+  "ingredients": [
+   "Trứng",
+   "Sữa",
+   "Đường"
+  ],
+  "id": 5,
+  "favorite": false
+ },
+ {
+  "name": "Chè đậu xanh",
+  "category": "Tráng miệng",
+  "cuisine": "Việt Nam",
+  "time": 45,
+  "difficulty": "Dễ",
+  "servings": 6,
+  "ingredients": [
+   "Đậu xanh",
+   "Đường",
+   "Nước cốt dừa"
+  ],
+  "id": 6,
+  "favorite": false
+ },
+ {
+  "name": "Sinh tố bơ",
+  "category": "Đồ uống",
+  "cuisine": "Việt Nam",
+  "time": 10,
+  "difficulty": "Dễ",
+  "servings": 2,
+  "ingredients": [
+   "Bơ",
+   "Sữa đặc",
+   "Đá"
+  ],
+  "id": 7,
+  "favorite": true
+ },
+ {
+  "name": "Trà đào cam sả",
+  "category": "Đồ uống",
+  "cuisine": "Châu Á",
+  "time": 15,
+  "difficulty": "Dễ",
+  "servings": 2,
+  "ingredients": [
+   "Trà",
+   "Đào",
+   "Cam",
+   "Sả"
+  ],
+  "id": 8,
+  "favorite": false
+ },
+ {
+  "name": "Spaghetti bò bằm",
+  "category": "Món chính",
+  "cuisine": "Châu Âu",
+  "time": 45,
+  "difficulty": "Vừa",
+  "servings": 3,
+  "ingredients": [
+   "Mì Ý",
+   "Thịt bò",
+   "Cà chua",
+   "Hành tây"
+  ],
+  "id": 9,
+  "favorite": false
+ },
+ {
+  "name": "Kimbap",
+  "category": "Món phụ",
+  "cuisine": "Châu Á",
+  "time": 50,
+  "difficulty": "Vừa",
+  "servings": 3,
+  "ingredients": [
+   "Cơm",
+   "Rong biển",
+   "Trứng",
+   "Cà rốt",
+   "Dưa leo"
+  ],
+  "id": 10,
+  "favorite": false
+ }
+]
